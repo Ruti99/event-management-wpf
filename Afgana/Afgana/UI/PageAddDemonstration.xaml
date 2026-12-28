@@ -1,0 +1,64 @@
+﻿<Page x:Class="Afgana.UI.PageAddDemonstration"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:Afgana.UI"
+    mc:Ignorable="d" 
+    d:DesignHeight="450" d:DesignWidth="800"
+    Title="PageAddDemonstration">
+
+    <Grid Background="#f0f0f0">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="572" Background="White" Height="430" >
+            <TextBlock Text="מלא את הפרטים להפגנה" Margin="0,0,0,20" FontSize="30" FontWeight="Bold" Foreground="#333" TextAlignment="Center"/>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
+                <StackPanel Margin="10">
+                    <TextBlock Text="*כתובת" Margin="5" FontSize="16" Foreground="#555"/>
+                    <TextBox x:Name="tbA"  Width="250" Height="40" FontSize="14" Padding="5" >
+                        <Binding Path="address">
+                            <Binding.ValidationRules>
+                                <local:isHebrewRule2/>
+                            </Binding.ValidationRules>
+
+                        </Binding>
+                    </TextBox>
+
+
+                    
+                </StackPanel>
+                <StackPanel Margin="10">
+                    <TextBlock Text="*שעה" Margin="5" FontSize="16" Foreground="#555"/>
+                    
+                    <TextBox x:Name="t"   Width="250" Height="40" FontSize="14" Padding="5" >
+                        <Binding Path="beginningTime">
+                            <Binding.ValidationRules>
+                                <local:IsNumber/>
+                            </Binding.ValidationRules>
+
+                        </Binding>
+                    </TextBox>
+
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="*מידע אודות ההפגנה" Margin="5" FontSize="16" Foreground="#555"/>
+            <TextBox x:Name="tbr"  Width="500" Height="80" FontSize="14" Padding="5" TextWrapping="Wrap" AcceptsReturn="True" >
+                <Binding Path="description">
+                    <Binding.ValidationRules>
+                        <local:isHebrewRule2/>
+                    </Binding.ValidationRules>
+
+                </Binding>
+            </TextBox>
+
+            
+
+            <TextBlock Text="*עיר" Margin="20,5,5,5" FontSize="16" Foreground="#555"/>
+            
+                <ComboBox x:Name="cmbCity" DisplayMemberPath="city1" SelectedItem="{Binding city1}" FlowDirection="RightToLeft" Width="500" Height="40" FontSize="14" Padding="5"/>
+            
+            <Button Content="שלח לבקשת אישור" Width="250" Height="50" Margin="0,20,0,0" FontSize="16" FontWeight="Bold" Background="#0078D7"  BorderBrush="#005A9E" BorderThickness="1" Click="Button_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

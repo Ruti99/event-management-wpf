@@ -1,0 +1,34 @@
+﻿<Page x:Class="Afgana.UI.PageMafginRespoune"
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+     xmlns:local="clr-namespace:Afgana.UI"
+     mc:Ignorable="d" 
+     d:DesignHeight="450" d:DesignWidth="800"
+     Title="PageMafginRespoune">
+
+   <Grid Background="#F5F5F5">  
+      <Border CornerRadius="10" BorderBrush="#CCCCCC" BorderThickness="1" Padding="20" Background="White" Width="600" HorizontalAlignment="Center" VerticalAlignment="Center">  
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">  
+                
+              <TextBlock Text=":השאר את תגובתך" HorizontalAlignment="Right" FontSize="16" FontWeight="Bold" Foreground="#333333"/>
+                <TextBox x:Name="tbN"  Width="500" Height="150" HorizontalContentAlignment="Right"  TextWrapping="Wrap" FontSize="14" Padding="10" BorderBrush="#CCCCCC" BorderThickness="1" Background="#FAFAFA" AcceptsReturn="True">
+                    <Binding Path="content">
+                        <Binding.ValidationRules>
+                            <local:isHebrewRule2/>
+                        </Binding.ValidationRules>
+
+                    </Binding>
+                </TextBox>
+                
+              <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft" HorizontalAlignment="Center" Margin="5">  
+                  <TextBlock Text="בחר הפגנה" FontSize="14" Foreground="#333333" VerticalAlignment="Center " />  
+                  <ComboBox x:Name="cmb" Width="200" DisplayMemberPath="address" SelectedItem="{Binding demonstration1}"  FontSize="14" Padding="5" BorderBrush="#CCCCCC" BorderThickness="1" Background="#FAFAFA"/>  
+              </StackPanel>  
+                
+              <Button Content="שליחה" Style="{StaticResource RoundedBlackButton}" Width="150" Height="40" FontSize="14" FontWeight="Bold" Foreground="White"  HorizontalAlignment="Center" Click="Button_Click" Margin="10"/>  
+          </StackPanel>  
+      </Border>  
+   </Grid>
+</Page>

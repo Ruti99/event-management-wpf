@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="edab76bfc7c845b38a3c265aa319ec27" Name="Diagram1" ZoomLevel="101">
+        <EntityTypeShape EntityType="RozenbergDBModel.castumer" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.city" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.demonstration" Width="1.5" PointX="5.25" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.joinersInDemo" Width="1.5" PointX="7.5" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.order" Width="1.5" PointX="5.25" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.picture" Width="1.5" PointX="7.5" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.pramition" Width="1.5" PointX="7.5" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.product" Width="1.5" PointX="5.25" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.productInOrder" Width="1.5" PointX="7.5" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.respoun" Width="1.5" PointX="10.5" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.sector" Width="1.5" PointX="0.75" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RozenbergDBModel.sectorProduct" Width="1.5" PointX="10.5" PointY="10.875" IsExpanded="true" />
+        <AssociationConnector Association="RozenbergDBModel.FK_castumer_Tocity" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_castumer_Tosector" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_demonstration_Tocastumer" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_joinersInDemo_ToCastumer" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_order_Tocastumer" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_Table_Tocastumer" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_demonstration_Tocity" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_joinersInDemo_ToDemo" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_picture_Todemonstration" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_pramition_Todemonstration" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_Table_Todemonstration" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_productInOrder_ToOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_productInOrder_Toproduct" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_sectorProduct_Toproduct" ManuallyRouted="false" />
+        <AssociationConnector Association="RozenbergDBModel.FK_sectorProduct_Tosector" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

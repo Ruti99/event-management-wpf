@@ -1,0 +1,26 @@
+﻿<Page x:Class="Afgana.UI.PageAddButton"
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+     xmlns:local="clr-namespace:Afgana.UI"
+     mc:Ignorable="d" 
+     d:DesignHeight="450" d:DesignWidth="800"
+     Title="PageAddButton">
+
+   <Grid Background="#F0F0F0">
+      <Border Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center" Background="White" Padding="20" CornerRadius="10">
+          <StackPanel x:Name="stp">
+              <TextBlock Text="בחר מגזר או יותר אליו אתה מעונין להוסיף את המוצר" 
+                         FontSize="16" FontWeight="Bold" Foreground="#333" 
+                         TextAlignment="Center" Margin="0,0,0,20"/>
+              <WrapPanel FlowDirection="RightToLeft" x:Name="wrp" 
+                         HorizontalAlignment="Center" VerticalAlignment="Center" 
+                         Margin="0,0,0,20"/>
+              <Button Content="לשמירה" Click="BtnAdd_Click" Visibility="Collapsed" 
+                      x:Name="btAdd" Background="#0078D7" Foreground="Black" 
+                      FontSize="14" Padding="10,5" Width="100" HorizontalAlignment="Center"/>
+          </StackPanel>
+      </Border>
+   </Grid>
+</Page>

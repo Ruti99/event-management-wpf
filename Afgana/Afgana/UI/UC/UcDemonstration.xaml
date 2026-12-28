@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="Afgana.UI.UC.UcDemonstration"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Afgana.UI.UC"
+             mc:Ignorable="d"  
+             d:DesignHeight="100" d:DesignWidth="800">
+    <Grid Background="Transparent">
+        <Border  CornerRadius="15" Background="White" BorderBrush="White"  BorderThickness="2">
+            <Border.Effect>
+                <!-- אפקט הצל -->
+                <DropShadowEffect ShadowDepth="10" BlurRadius="15" Opacity="0.1" Color="Gray"/>
+            </Border.Effect>
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" FlowDirection="RightToLeft" HorizontalAlignment="Center">
+                <TextBlock Text="עיר"  Margin="12"  VerticalAlignment="Center" FontSize="20" FontWeight="Bold"  />
+                <TextBox  VerticalContentAlignment="Center"  BorderBrush="Black" BorderThickness="2.5" Text="{Binding city1.city1 }" Width="140"/>
+                <TextBlock Text="כתובת"  Margin="12" VerticalAlignment="Center" FontSize="20" FontWeight="Bold"  />
+                <TextBox  VerticalContentAlignment="Center" BorderBrush="Black" BorderThickness="2.5" Text="{Binding address}" Width="140" />
+                <TextBlock Text="זמן"  Margin="12"  VerticalAlignment="Center" FontSize="20" FontWeight="Bold"  />
+                <TextBox  VerticalContentAlignment="Center"  BorderBrush="Black" BorderThickness="2.5" Text="{Binding beginningTime}"  Width="250"/>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,966 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="RozenbergDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="castumer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="firstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="lastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="bornYear" Type="int" Nullable="false" />
+          <Property Name="code" Type="nvarchar" MaxLength="50" />
+          <Property Name="gender" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="sector" Type="int" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="houseNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="city" Type="int" Nullable="false" />
+          <Property Name="waitForApproval" Type="bit" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="isCastumer" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="city">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="city" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="demonstration">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="city" Type="int" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="beginningTime" Type="datetime" Nullable="false" />
+          <Property Name="castumerId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="approved" Type="bit" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="demonstrationDate" Type="datetime" Nullable="false" />
+          <Property Name="joins" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="joinersInDemo">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="demoCode" Type="int" Nullable="false" />
+          <Property Name="castumerId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="order">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="castumerId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="date" Type="datetime" Nullable="false" />
+          <Property Name="finalPrice" Type="float" Nullable="false" />
+          <Property Name="isSand" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="picture">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="picture" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="demonstration" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="pramition">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="demonstrationCode" Type="int" Nullable="false" />
+          <Property Name="date" Type="datetime" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="time" Type="datetime" Nullable="false" />
+          <Property Name="massege" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="product">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="price" Type="float" Nullable="false" />
+          <Property Name="picture" Type="nvarchar" MaxLength="50" />
+          <Property Name="status" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="productInOrder">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="codeProduct" Type="int" Nullable="false" />
+          <Property Name="amount" Type="int" Nullable="false" />
+          <Property Name="codeOrder" Type="int" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="respoun">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="id" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="content" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="demonstrationNumber" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sector">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sectorProduct">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="int" Nullable="false" />
+          <Property Name="productCode" Type="int" Nullable="false" />
+          <Property Name="sector" Type="int" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_castumer_Tocity">
+          <End Role="city" Type="Self.city" Multiplicity="1" />
+          <End Role="castumer" Type="Self.castumer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="city">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="castumer">
+              <PropertyRef Name="city" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_castumer_Tosector">
+          <End Role="sector" Type="Self.sector" Multiplicity="1" />
+          <End Role="castumer" Type="Self.castumer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="sector">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="castumer">
+              <PropertyRef Name="sector" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_demonstration_Tocastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="demonstration">
+              <PropertyRef Name="castumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_demonstration_Tocity">
+          <End Role="city" Type="Self.city" Multiplicity="1" />
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="city">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="demonstration">
+              <PropertyRef Name="city" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_joinersInDemo_ToCastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="joinersInDemo" Type="Self.joinersInDemo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="joinersInDemo">
+              <PropertyRef Name="castumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_joinersInDemo_ToDemo">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="joinersInDemo" Type="Self.joinersInDemo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="joinersInDemo">
+              <PropertyRef Name="demoCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_Tocastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="castumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_picture_Todemonstration">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="picture" Type="Self.picture" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="picture">
+              <PropertyRef Name="demonstration" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pramition_Todemonstration">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="pramition" Type="Self.pramition" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="pramition">
+              <PropertyRef Name="demonstrationCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productInOrder_ToOrder">
+          <End Role="order" Type="Self.order" Multiplicity="1" />
+          <End Role="productInOrder" Type="Self.productInOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="productInOrder">
+              <PropertyRef Name="codeOrder" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productInOrder_Toproduct">
+          <End Role="product" Type="Self.product" Multiplicity="1" />
+          <End Role="productInOrder" Type="Self.productInOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="productInOrder">
+              <PropertyRef Name="codeProduct" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sectorProduct_Toproduct">
+          <End Role="product" Type="Self.product" Multiplicity="1" />
+          <End Role="sectorProduct" Type="Self.sectorProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="sectorProduct">
+              <PropertyRef Name="productCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sectorProduct_Tosector">
+          <End Role="sector" Type="Self.sector" Multiplicity="1" />
+          <End Role="sectorProduct" Type="Self.sectorProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="sector">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="sectorProduct">
+              <PropertyRef Name="sector" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Tocastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="respoun" Type="Self.respoun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="respoun">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Todemonstration">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="respoun" Type="Self.respoun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="respoun">
+              <PropertyRef Name="demonstrationNumber" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RozenbergDBModelStoreContainer">
+          <EntitySet Name="castumer" EntityType="Self.castumer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="city" EntityType="Self.city" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="demonstration" EntityType="Self.demonstration" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="joinersInDemo" EntityType="Self.joinersInDemo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order" EntityType="Self.order" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="picture" EntityType="Self.picture" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pramition" EntityType="Self.pramition" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="product" EntityType="Self.product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="productInOrder" EntityType="Self.productInOrder" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="respoun" EntityType="Self.respoun" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sector" EntityType="Self.sector" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sectorProduct" EntityType="Self.sectorProduct" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_castumer_Tocity" Association="Self.FK_castumer_Tocity">
+            <End Role="city" EntitySet="city" />
+            <End Role="castumer" EntitySet="castumer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_castumer_Tosector" Association="Self.FK_castumer_Tosector">
+            <End Role="sector" EntitySet="sector" />
+            <End Role="castumer" EntitySet="castumer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_demonstration_Tocastumer" Association="Self.FK_demonstration_Tocastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="demonstration" EntitySet="demonstration" />
+          </AssociationSet>
+          <AssociationSet Name="FK_demonstration_Tocity" Association="Self.FK_demonstration_Tocity">
+            <End Role="city" EntitySet="city" />
+            <End Role="demonstration" EntitySet="demonstration" />
+          </AssociationSet>
+          <AssociationSet Name="FK_joinersInDemo_ToCastumer" Association="Self.FK_joinersInDemo_ToCastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="joinersInDemo" EntitySet="joinersInDemo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_joinersInDemo_ToDemo" Association="Self.FK_joinersInDemo_ToDemo">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="joinersInDemo" EntitySet="joinersInDemo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_Tocastumer" Association="Self.FK_order_Tocastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_picture_Todemonstration" Association="Self.FK_picture_Todemonstration">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="picture" EntitySet="picture" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pramition_Todemonstration" Association="Self.FK_pramition_Todemonstration">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="pramition" EntitySet="pramition" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productInOrder_ToOrder" Association="Self.FK_productInOrder_ToOrder">
+            <End Role="order" EntitySet="order" />
+            <End Role="productInOrder" EntitySet="productInOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productInOrder_Toproduct" Association="Self.FK_productInOrder_Toproduct">
+            <End Role="product" EntitySet="product" />
+            <End Role="productInOrder" EntitySet="productInOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sectorProduct_Toproduct" Association="Self.FK_sectorProduct_Toproduct">
+            <End Role="product" EntitySet="product" />
+            <End Role="sectorProduct" EntitySet="sectorProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sectorProduct_Tosector" Association="Self.FK_sectorProduct_Tosector">
+            <End Role="sector" EntitySet="sector" />
+            <End Role="sectorProduct" EntitySet="sectorProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Tocastumer" Association="Self.FK_Table_Tocastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="respoun" EntitySet="respoun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Todemonstration" Association="Self.FK_Table_Todemonstration">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="respoun" EntitySet="respoun" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="RozenbergDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="castumer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="firstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="lastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="bornYear" Type="Int32" Nullable="false" />
+          <Property Name="code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="gender" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="sector" Type="Int32" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="houseNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="city" Type="Int32" Nullable="false" />
+          <Property Name="waitForApproval" Type="Boolean" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="isCastumer" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="city1" Relationship="Self.FK_castumer_Tocity" FromRole="castumer" ToRole="city" />
+          <NavigationProperty Name="sector1" Relationship="Self.FK_castumer_Tosector" FromRole="castumer" ToRole="sector" />
+          <NavigationProperty Name="demonstration" Relationship="Self.FK_demonstration_Tocastumer" FromRole="castumer" ToRole="demonstration" />
+          <NavigationProperty Name="joinersInDemo" Relationship="Self.FK_joinersInDemo_ToCastumer" FromRole="castumer" ToRole="joinersInDemo" />
+          <NavigationProperty Name="order" Relationship="Self.FK_order_Tocastumer" FromRole="castumer" ToRole="order" />
+          <NavigationProperty Name="respoun" Relationship="Self.FK_Table_Tocastumer" FromRole="castumer" ToRole="respoun" />
+        </EntityType>
+        <EntityType Name="city">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="city1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="castumer" Relationship="Self.FK_castumer_Tocity" FromRole="city" ToRole="castumer" />
+          <NavigationProperty Name="demonstration" Relationship="Self.FK_demonstration_Tocity" FromRole="city" ToRole="demonstration" />
+        </EntityType>
+        <EntityType Name="demonstration">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="city" Type="Int32" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="beginningTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="castumerId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="approved" Type="Boolean" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="demonstrationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="joins" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="castumer" Relationship="Self.FK_demonstration_Tocastumer" FromRole="demonstration" ToRole="castumer" />
+          <NavigationProperty Name="city1" Relationship="Self.FK_demonstration_Tocity" FromRole="demonstration" ToRole="city" />
+          <NavigationProperty Name="joinersInDemo" Relationship="Self.FK_joinersInDemo_ToDemo" FromRole="demonstration" ToRole="joinersInDemo" />
+          <NavigationProperty Name="picture" Relationship="Self.FK_picture_Todemonstration" FromRole="demonstration" ToRole="picture" />
+          <NavigationProperty Name="pramition" Relationship="Self.FK_pramition_Todemonstration" FromRole="demonstration" ToRole="pramition" />
+          <NavigationProperty Name="respoun" Relationship="Self.FK_Table_Todemonstration" FromRole="demonstration" ToRole="respoun" />
+        </EntityType>
+        <EntityType Name="joinersInDemo">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="demoCode" Type="Int32" Nullable="false" />
+          <Property Name="castumerId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="castumer" Relationship="Self.FK_joinersInDemo_ToCastumer" FromRole="joinersInDemo" ToRole="castumer" />
+          <NavigationProperty Name="demonstration" Relationship="Self.FK_joinersInDemo_ToDemo" FromRole="joinersInDemo" ToRole="demonstration" />
+        </EntityType>
+        <EntityType Name="order">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="castumerId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="finalPrice" Type="Double" Nullable="false" />
+          <Property Name="isSand" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="castumer" Relationship="Self.FK_order_Tocastumer" FromRole="order" ToRole="castumer" />
+          <NavigationProperty Name="productInOrder" Relationship="Self.FK_productInOrder_ToOrder" FromRole="order" ToRole="productInOrder" />
+        </EntityType>
+        <EntityType Name="picture">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="picture1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="demonstration" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="demonstration1" Relationship="Self.FK_picture_Todemonstration" FromRole="picture" ToRole="demonstration" />
+        </EntityType>
+        <EntityType Name="pramition">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="demonstrationCode" Type="Int32" Nullable="false" />
+          <Property Name="date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="massege" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="demonstration" Relationship="Self.FK_pramition_Todemonstration" FromRole="pramition" ToRole="demonstration" />
+        </EntityType>
+        <EntityType Name="product">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="price" Type="Double" Nullable="false" />
+          <Property Name="picture" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="productInOrder" Relationship="Self.FK_productInOrder_Toproduct" FromRole="product" ToRole="productInOrder" />
+          <NavigationProperty Name="sectorProduct" Relationship="Self.FK_sectorProduct_Toproduct" FromRole="product" ToRole="sectorProduct" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="productInOrder">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="codeProduct" Type="Int32" Nullable="false" />
+          <Property Name="amount" Type="Int32" Nullable="false" />
+          <Property Name="codeOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="order" Relationship="Self.FK_productInOrder_ToOrder" FromRole="productInOrder" ToRole="order" />
+          <NavigationProperty Name="product" Relationship="Self.FK_productInOrder_Toproduct" FromRole="productInOrder" ToRole="product" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="respoun">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="content" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="demonstrationNumber" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="castumer" Relationship="Self.FK_Table_Tocastumer" FromRole="respoun" ToRole="castumer" />
+          <NavigationProperty Name="demonstration" Relationship="Self.FK_Table_Todemonstration" FromRole="respoun" ToRole="demonstration" />
+        </EntityType>
+        <EntityType Name="sector">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="castumer" Relationship="Self.FK_castumer_Tosector" FromRole="sector" ToRole="castumer" />
+          <NavigationProperty Name="sectorProduct" Relationship="Self.FK_sectorProduct_Tosector" FromRole="sector" ToRole="sectorProduct" />
+        </EntityType>
+        <EntityType Name="sectorProduct">
+          <Key>
+            <PropertyRef Name="code" />
+          </Key>
+          <Property Name="code" Type="Int32" Nullable="false" />
+          <Property Name="productCode" Type="Int32" Nullable="false" />
+          <Property Name="sector" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="product" Relationship="Self.FK_sectorProduct_Toproduct" FromRole="sectorProduct" ToRole="product" />
+          <NavigationProperty Name="sector1" Relationship="Self.FK_sectorProduct_Tosector" FromRole="sectorProduct" ToRole="sector" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_castumer_Tocity">
+          <End Role="city" Type="Self.city" Multiplicity="1" />
+          <End Role="castumer" Type="Self.castumer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="city">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="castumer">
+              <PropertyRef Name="city" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_castumer_Tosector">
+          <End Role="sector" Type="Self.sector" Multiplicity="1" />
+          <End Role="castumer" Type="Self.castumer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="sector">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="castumer">
+              <PropertyRef Name="sector" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_demonstration_Tocastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="demonstration">
+              <PropertyRef Name="castumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_joinersInDemo_ToCastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="joinersInDemo" Type="Self.joinersInDemo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="joinersInDemo">
+              <PropertyRef Name="castumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_Tocastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="castumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Tocastumer">
+          <End Role="castumer" Type="Self.castumer" Multiplicity="1" />
+          <End Role="respoun" Type="Self.respoun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="castumer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="respoun">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_demonstration_Tocity">
+          <End Role="city" Type="Self.city" Multiplicity="1" />
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="city">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="demonstration">
+              <PropertyRef Name="city" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_joinersInDemo_ToDemo">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="joinersInDemo" Type="Self.joinersInDemo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="joinersInDemo">
+              <PropertyRef Name="demoCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_picture_Todemonstration">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="picture" Type="Self.picture" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="picture">
+              <PropertyRef Name="demonstration" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pramition_Todemonstration">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="pramition" Type="Self.pramition" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="pramition">
+              <PropertyRef Name="demonstrationCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Todemonstration">
+          <End Role="demonstration" Type="Self.demonstration" Multiplicity="1" />
+          <End Role="respoun" Type="Self.respoun" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="demonstration">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="respoun">
+              <PropertyRef Name="demonstrationNumber" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productInOrder_ToOrder">
+          <End Role="order" Type="Self.order" Multiplicity="1" />
+          <End Role="productInOrder" Type="Self.productInOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="productInOrder">
+              <PropertyRef Name="codeOrder" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_productInOrder_Toproduct">
+          <End Role="product" Type="Self.product" Multiplicity="1" />
+          <End Role="productInOrder" Type="Self.productInOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="productInOrder">
+              <PropertyRef Name="codeProduct" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sectorProduct_Toproduct">
+          <End Role="product" Type="Self.product" Multiplicity="1" />
+          <End Role="sectorProduct" Type="Self.sectorProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="sectorProduct">
+              <PropertyRef Name="productCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sectorProduct_Tosector">
+          <End Role="sector" Type="Self.sector" Multiplicity="1" />
+          <End Role="sectorProduct" Type="Self.sectorProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="sector">
+              <PropertyRef Name="code" />
+            </Principal>
+            <Dependent Role="sectorProduct">
+              <PropertyRef Name="sector" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RozenbergDBEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="castumer" EntityType="Self.castumer" />
+          <EntitySet Name="city" EntityType="Self.city" />
+          <EntitySet Name="demonstration" EntityType="Self.demonstration" />
+          <EntitySet Name="joinersInDemo" EntityType="Self.joinersInDemo" />
+          <EntitySet Name="order" EntityType="Self.order" />
+          <EntitySet Name="picture" EntityType="Self.picture" />
+          <EntitySet Name="pramition" EntityType="Self.pramition" />
+          <EntitySet Name="product" EntityType="Self.product" />
+          <EntitySet Name="productInOrder" EntityType="Self.productInOrder" />
+          <EntitySet Name="respoun" EntityType="Self.respoun" />
+          <EntitySet Name="sector" EntityType="Self.sector" />
+          <EntitySet Name="sectorProduct" EntityType="Self.sectorProduct" />
+          <AssociationSet Name="FK_castumer_Tocity" Association="Self.FK_castumer_Tocity">
+            <End Role="city" EntitySet="city" />
+            <End Role="castumer" EntitySet="castumer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_castumer_Tosector" Association="Self.FK_castumer_Tosector">
+            <End Role="sector" EntitySet="sector" />
+            <End Role="castumer" EntitySet="castumer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_demonstration_Tocastumer" Association="Self.FK_demonstration_Tocastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="demonstration" EntitySet="demonstration" />
+          </AssociationSet>
+          <AssociationSet Name="FK_joinersInDemo_ToCastumer" Association="Self.FK_joinersInDemo_ToCastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="joinersInDemo" EntitySet="joinersInDemo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_Tocastumer" Association="Self.FK_order_Tocastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Tocastumer" Association="Self.FK_Table_Tocastumer">
+            <End Role="castumer" EntitySet="castumer" />
+            <End Role="respoun" EntitySet="respoun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_demonstration_Tocity" Association="Self.FK_demonstration_Tocity">
+            <End Role="city" EntitySet="city" />
+            <End Role="demonstration" EntitySet="demonstration" />
+          </AssociationSet>
+          <AssociationSet Name="FK_joinersInDemo_ToDemo" Association="Self.FK_joinersInDemo_ToDemo">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="joinersInDemo" EntitySet="joinersInDemo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_picture_Todemonstration" Association="Self.FK_picture_Todemonstration">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="picture" EntitySet="picture" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pramition_Todemonstration" Association="Self.FK_pramition_Todemonstration">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="pramition" EntitySet="pramition" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Todemonstration" Association="Self.FK_Table_Todemonstration">
+            <End Role="demonstration" EntitySet="demonstration" />
+            <End Role="respoun" EntitySet="respoun" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productInOrder_ToOrder" Association="Self.FK_productInOrder_ToOrder">
+            <End Role="order" EntitySet="order" />
+            <End Role="productInOrder" EntitySet="productInOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_productInOrder_Toproduct" Association="Self.FK_productInOrder_Toproduct">
+            <End Role="product" EntitySet="product" />
+            <End Role="productInOrder" EntitySet="productInOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sectorProduct_Toproduct" Association="Self.FK_sectorProduct_Toproduct">
+            <End Role="product" EntitySet="product" />
+            <End Role="sectorProduct" EntitySet="sectorProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sectorProduct_Tosector" Association="Self.FK_sectorProduct_Tosector">
+            <End Role="sector" EntitySet="sector" />
+            <End Role="sectorProduct" EntitySet="sectorProduct" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="RozenbergDBModelStoreContainer" CdmEntityContainer="RozenbergDBEntities1">
+          <EntitySetMapping Name="castumer">
+            <EntityTypeMapping TypeName="RozenbergDBModel.castumer">
+              <MappingFragment StoreEntitySet="castumer">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="firstName" ColumnName="firstName" />
+                <ScalarProperty Name="lastName" ColumnName="lastName" />
+                <ScalarProperty Name="bornYear" ColumnName="bornYear" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="gender" ColumnName="gender" />
+                <ScalarProperty Name="sector" ColumnName="sector" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="houseNumber" ColumnName="houseNumber" />
+                <ScalarProperty Name="city" ColumnName="city" />
+                <ScalarProperty Name="waitForApproval" ColumnName="waitForApproval" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="isCastumer" ColumnName="isCastumer" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="city">
+            <EntityTypeMapping TypeName="RozenbergDBModel.city">
+              <MappingFragment StoreEntitySet="city">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="city1" ColumnName="city" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="demonstration">
+            <EntityTypeMapping TypeName="RozenbergDBModel.demonstration">
+              <MappingFragment StoreEntitySet="demonstration">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="city" ColumnName="city" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="beginningTime" ColumnName="beginningTime" />
+                <ScalarProperty Name="castumerId" ColumnName="castumerId" />
+                <ScalarProperty Name="approved" ColumnName="approved" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="demonstrationDate" ColumnName="demonstrationDate" />
+                <ScalarProperty Name="joins" ColumnName="joins" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="joinersInDemo">
+            <EntityTypeMapping TypeName="RozenbergDBModel.joinersInDemo">
+              <MappingFragment StoreEntitySet="joinersInDemo">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="demoCode" ColumnName="demoCode" />
+                <ScalarProperty Name="castumerId" ColumnName="castumerId" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order">
+            <EntityTypeMapping TypeName="RozenbergDBModel.order">
+              <MappingFragment StoreEntitySet="order">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="castumerId" ColumnName="castumerId" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="finalPrice" ColumnName="finalPrice" />
+                <ScalarProperty Name="isSand" ColumnName="isSand" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="picture">
+            <EntityTypeMapping TypeName="RozenbergDBModel.picture">
+              <MappingFragment StoreEntitySet="picture">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="picture1" ColumnName="picture" />
+                <ScalarProperty Name="demonstration" ColumnName="demonstration" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pramition">
+            <EntityTypeMapping TypeName="RozenbergDBModel.pramition">
+              <MappingFragment StoreEntitySet="pramition">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="demonstrationCode" ColumnName="demonstrationCode" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="time" ColumnName="time" />
+                <ScalarProperty Name="massege" ColumnName="massege" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="product">
+            <EntityTypeMapping TypeName="RozenbergDBModel.product">
+              <MappingFragment StoreEntitySet="product">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="picture" ColumnName="picture" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="productInOrder">
+            <EntityTypeMapping TypeName="RozenbergDBModel.productInOrder">
+              <MappingFragment StoreEntitySet="productInOrder">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="codeProduct" ColumnName="codeProduct" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="codeOrder" ColumnName="codeOrder" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="respoun">
+            <EntityTypeMapping TypeName="RozenbergDBModel.respoun">
+              <MappingFragment StoreEntitySet="respoun">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="content" ColumnName="content" />
+                <ScalarProperty Name="demonstrationNumber" ColumnName="demonstrationNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sector">
+            <EntityTypeMapping TypeName="RozenbergDBModel.sector">
+              <MappingFragment StoreEntitySet="sector">
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sectorProduct">
+            <EntityTypeMapping TypeName="RozenbergDBModel.sectorProduct">
+              <MappingFragment StoreEntitySet="sectorProduct">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="productCode" ColumnName="productCode" />
+                <ScalarProperty Name="sector" ColumnName="sector" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

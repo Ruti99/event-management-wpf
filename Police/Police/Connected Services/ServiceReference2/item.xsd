@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WcfServiceLibrary1.Model" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WcfServiceLibrary1.Model" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfdemoToPrem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="demoToPrem" nillable="true" type="tns:demoToPrem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfdemoToPrem" nillable="true" type="tns:ArrayOfdemoToPrem" />
+  <xs:complexType name="demoToPrem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="address" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="castumerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="code" type="xs:int" />
+      <xs:element minOccurs="0" name="codeDemo" type="xs:int" />
+      <xs:element minOccurs="0" name="date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="describe" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sector" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="status" nillable="true" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="demoToPrem" nillable="true" type="tns:demoToPrem" />
+</xs:schema>

@@ -1,0 +1,127 @@
+﻿<Page x:Class="Afgana.UI.PageRishum"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Afgana.UI"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PageRishum" Background="#F5F5F5">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FF2D2D30"/>
+        <SolidColorBrush x:Key="SecondaryColor" Color="#FF007ACC"/>
+        <SolidColorBrush x:Key="TextColor" Color="White"/>
+        <SolidColorBrush x:Key="BackgroundColor" Color="White"/>
+    </Page.Resources>
+    <Border HorizontalAlignment="Center" BorderBrush="#E0E0E0" Background="White" Width="650" Height="690" BorderThickness="1" CornerRadius="20" Padding="30" Margin="40">
+        <Grid>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="600" >
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- עמודה ימנית -->
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="*תעודת זהות" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox x:Name="tbId" Height="35" Width="250" HorizontalAlignment="Right" >
+                            <Binding Path="Id">
+                                <Binding.ValidationRules>
+                                    <local:IsId/>
+
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox>
+                        
+
+                        <TextBlock Text="*שם פרטי" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox x:Name="tbFN" Height="35" Width="250" HorizontalAlignment="Right">
+                            <Binding Path="firstName">
+                                <Binding.ValidationRules>
+                                    <local:isHebrewRule1/>
+
+                                </Binding.ValidationRules>
+
+                            </Binding>
+                        </TextBox>
+
+                        <TextBlock Text="*שם משפחה" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox x:Name="tbLN" Height="35" Width="250" HorizontalAlignment="Right">
+                            <Binding Path="lastName">
+                                <Binding.ValidationRules>
+                                    <local:isHebrewRule1/>
+
+                                </Binding.ValidationRules>
+
+                            </Binding>
+                        </TextBox>
+
+
+                        <TextBlock Text="*תאריך לידה" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <DatePicker x:Name="date" Height="35" Width="250" HorizontalAlignment="Right" />
+                    </StackPanel>
+
+                    <!-- עמודה שמאלית -->
+                    <StackPanel Grid.Column="0" Margin="10">
+                        <TextBlock Text="*אימייל" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox x:Name="tbm" Height="35" Width="250" HorizontalAlignment="Right" >
+                            <Binding Path="email">
+                                <Binding.ValidationRules>
+                                    <local:EmailRule2/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox>
+
+                        <TextBlock Text="*טלפון" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox  x:Name="tbP" Height="35" Width="250" HorizontalAlignment="Right">
+                            <Binding Path="phone">
+                                <Binding.ValidationRules>
+                                    <local:IsCellPhone/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox>
+
+                        <TextBlock Text="*כתובת" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox x:Name="tbA"   Height="35" Width="250" HorizontalAlignment="Right" >
+                            <Binding Path="address">
+                                <Binding.ValidationRules>
+                                    <local:isHebrewRule2/>
+                                </Binding.ValidationRules>
+
+                            </Binding>
+                        </TextBox>
+
+                        <TextBlock Text="*מספר דירה" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                        <TextBox x:Name="tbN"  Height="35" Width="250" HorizontalAlignment="Right" >
+                            <Binding Path="houseNumber">
+                                <Binding.ValidationRules>
+                                    <local:IsNumber/>
+                                </Binding.ValidationRules>
+
+                            </Binding>
+                        </TextBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- שדות תחתונים -->
+                <StackPanel Margin="10">
+                    <TextBlock Text="*סוג מגזר" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right"  />
+                    <ComboBox x:Name="cmbSector" DisplayMemberPath="description" SelectedItem="{Binding sector1}" FlowDirection="RightToLeft" Style="{StaticResource MinimalComboBox}" HorizontalAlignment="Right" Width="547"/>
+
+                    <TextBlock Text="*עיר" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                    <ComboBox x:Name="cmbCity" DisplayMemberPath="city1" SelectedItem="{Binding city1}" FlowDirection="RightToLeft" Style="{StaticResource MinimalComboBox}" HorizontalAlignment="Right" Width="547"/>
+
+                    <TextBlock Text="*מין" Margin="7" FontSize="14" Foreground="#555" HorizontalAlignment="Right" />
+                    <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft" Margin="4">
+                        <RadioButton Content="זכר" Checked="RadioButton_Checked" GroupName="Gender" Margin="4"/>
+                        <RadioButton Content="נקבה" Checked="RadioButton_Checked_1" GroupName="Gender" Margin="4"/>
+                    </StackPanel>
+
+                    <Button x:Name="bsave" Content="שמירה" Click="bsave_Click" Style="{StaticResource RoundedBlackButton}" Margin="10" Width="200" Height="45" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Page>
